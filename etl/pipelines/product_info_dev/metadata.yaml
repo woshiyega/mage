@@ -1,0 +1,252 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_product_info
+  - to_mysql_product_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_product_info
+  retry_config: null
+  status: failed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - task_log_product_info_b
+  uuid: load_product_info
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods_dev
+    data_provider_table: product_info
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_mysql_product_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_product_info
+  uuid: to_mysql_product_info
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws_dev
+    data_provider_table: product_info
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - task_log_product_info_e
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_product_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_product_info
+  uuid: to_ck_product_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_parent_product_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_parent_product_Info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - task_log_product_info_b
+  uuid: load_parent_product_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws_dev
+    data_provider_table: product_spu_info
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - task_log_product_info_e
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_parent_product_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_parent_product_info
+  uuid: to_ck_parent_product_info
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws
+    export_write_policy: replace
+  downstream_blocks:
+  - load_product_info
+  - load_parent_product_info
+  - to_task_queue
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: task_log_product_info_b
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks: []
+  uuid: task_log_product_info_b
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: true
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_task_queue
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - task_log_product_info_b
+  uuid: to_task_queue
+- all_upstream_blocks_executed: false
+  color: pink
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    export_write_policy: append
+  downstream_blocks:
+  - to_task_queue_e
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: task_log_product_info_e
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - to_ck_product_info
+  - to_ck_parent_product_info
+  uuid: task_log_product_info_e
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: true
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_task_queue_e
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - task_log_product_info_e
+  uuid: to_task_queue_e
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks: []
+  uuid: check_empty_df
+created_at: '2024-08-08 01:18:50.538324+00:00'
+data_integration: null
+description: SKU基础资料
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: product_info_dev
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- common
+type: python
+uuid: product_info_dev
+variables_dir: /home/src/mage_data/etl
+widgets: []

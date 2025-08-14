@@ -1,0 +1,168 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - jdy_load_product_spu_level_widgets
+  - product_spu_level_data_list
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_Product SPU Level_entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_product_spu_level_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - product_spu_level_data_list
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_Product SPU Level_widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - jdy_load_product_spu_level_entry
+  uuid: jdy_load_product_spu_level_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/product_spu_level_data_list.py
+    file_source:
+      path: transformers/product_spu_level_data_list.py
+  downstream_blocks:
+  - to_ck_cluster_product_spu_level_jdy
+  - to_ck_product_spu_level
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Product SPU Level_data_list
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_load_product_spu_level_entry
+  - jdy_load_product_spu_level_widgets
+  uuid: product_spu_level_data_list
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_Product SPU Level
+  retry_config: null
+  status: failed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_spu_level_data_list
+  uuid: to_ck_product_spu_level
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_product_spu_level_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_product_spu_level_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster Product SPU Level_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_spu_level_data_list
+  uuid: to_ck_cluster_product_spu_level_jdy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - product_spu_level_data_list
+  uuid: check_empty_df
+created_at: '2025-02-07 03:26:49.416775+00:00'
+data_integration: null
+description: 商品SPU等级
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: Product SPU Level
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: product_spu_level
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

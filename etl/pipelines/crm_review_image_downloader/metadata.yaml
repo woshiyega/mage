@@ -1,0 +1,236 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - reviews_to_download_image
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: image_download_done
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: image_download_done
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/load_product_name.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - reviews_to_download_image
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_product_name
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_product_name
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - reviews_to_download_image
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_download_image_failure
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_download_image_failure
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - download_image
+  - update_download_image_failure
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: reviews_to_download_image
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - image_download_done
+  - load_product_name
+  - load_download_image_failure
+  uuid: reviews_to_download_image
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_path: transformers/update_download_image_failure.sql
+    file_source:
+      path: transformers/update_download_image_failure.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: update_download_image_failure
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - reviews_to_download_image
+  - download_image
+  uuid: update_download_image_failure
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - to_ck_review_image_storage
+  - to_cluster_review_image_storage
+  - update_download_image_failure
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: download_image
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - reviews_to_download_image
+  uuid: download_image
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    data_provider_table: crm_review_media_storage
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_cluster_review_image_storage
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - download_image
+  uuid: to_cluster_review_image_storage
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: crm_review_media_storage
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_review_image_storage
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - download_image
+  uuid: to_ck_review_image_storage
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config:
+  on_pipeline_run_limit_reached: skip
+  pipeline_run_limit: 1
+  pipeline_run_limit_all_triggers: 1
+conditionals:
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - to_cluster_review_image_storage
+  - to_ck_review_image_storage
+  - download_image
+  uuid: check_empty_df
+created_at: '2025-02-24 07:50:07.241697+00:00'
+data_integration: null
+description: 从评论回复中提取并下载图片原图。数据已同步集群。
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_review_image_downloader
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_review_image_downloader
+variables_dir: /home/src/mage_data/etl
+widgets: []

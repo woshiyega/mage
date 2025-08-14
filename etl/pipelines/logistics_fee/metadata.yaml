@@ -1,0 +1,1056 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - check_ck_logistics
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_filename_logistics
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_filename_logistics
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - hytx_xiegui
+  - hxtx_tuopan
+  - hytx_cangchu
+  - hytx_caozuo
+  - hyxt_ercheng
+  - hytx_other_fee
+  - foxridge_xiegui
+  - foxridge_cangzu
+  - foxridge_operate
+  - foxridge_operate_yjdf
+  - foxridge_ercheng
+  - open_cangchu
+  - canada_cangchu
+  - canada_kuling
+  - canada_daifa
+  - open_weicheng
+  - canada_weicheng
+  - cg_ercheng
+  - open_chuku
+  - huogui_rucang
+  - ercheng_zhuanyun
+  - foxridge_tuopan
+  - foxridge_ftl_ltl
+  - canada_up_fee
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: check_ck_logistics
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - load_filename_logistics
+  uuid: check_ck_logistics
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration:
+    file_path: custom/hytx_xiegui.py
+    file_source:
+      path: custom/hytx_xiegui.py
+  downstream_blocks:
+  - hytx_shrk2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hytx_xiegui
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hytx_xiegui
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_shrk2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hytx_xiegui
+  uuid: hytx_shrk2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration:
+    file_path: custom/hxtx_tuopan.py
+    file_source:
+      path: custom/hxtx_tuopan.py
+  downstream_blocks:
+  - hytx_tp2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hxtx_tuopan
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hxtx_tuopan
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: logistics_hytx_tuopan_fee
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_tp2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hxtx_tuopan
+  uuid: hytx_tp2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - hytx_cangchu2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hytx_cangchu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hytx_cangchu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_cangchu2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hytx_cangchu
+  uuid: hytx_cangchu2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - hytx_caozuo2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hytx_caozuo
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hytx_caozuo
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_caozuo2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hytx_caozuo
+  uuid: hytx_caozuo2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - hytx_ercheng2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hyxt_ercheng
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hyxt_ercheng
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_ercheng2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hyxt_ercheng
+  uuid: hytx_ercheng2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - hytx_other2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: hytx_other_fee
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: hytx_other_fee
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: hytx_other2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - hytx_other_fee
+  uuid: hytx_other2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxridge_xiegui2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_xiegui
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_xiegui
+- all_upstream_blocks_executed: false
+  color: yellow
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxridge_xiegui2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - foxridge_xiegui
+  uuid: foxridge_xiegui2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxridge_cangzu2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_cangzu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_cangzu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxridge_cangzu2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - foxridge_cangzu
+  uuid: foxridge_cangzu2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxridge_operate2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_operate
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_operate
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxridge_operate2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - foxridge_operate
+  uuid: foxridge_operate2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxridge_operate_yjdf2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_operate_yjdf
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_operate_yjdf
+- all_upstream_blocks_executed: true
+  color: yellow
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxridge_operate_yjdf2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - foxridge_operate_yjdf
+  uuid: foxridge_operate_yjdf2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxridge_ercheng2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_ercheng
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_ercheng
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxridge_ercheng2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - foxridge_ercheng
+  uuid: foxridge_ercheng2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - open_cangchu2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: open_cangchu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: open_cangchu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: open_cangchu2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - open_cangchu
+  uuid: open_cangchu2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - canada_cangchu2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: canada_cangchu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: canada_cangchu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: canada_cangchu2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - canada_cangchu
+  uuid: canada_cangchu2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - export_canada_kuling2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: canada_kuling
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: canada_kuling
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export_canada_kuling2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - canada_kuling
+  uuid: export_canada_kuling2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - export_daifa2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: canada_daifa
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: canada_daifa
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export_daifa2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - canada_daifa
+  uuid: export_daifa2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - export_open_weicheng2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: open_weicheng
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: open_weicheng
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export_open_weicheng2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - open_weicheng
+  uuid: export_open_weicheng2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - canada_weicheng2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: canada_weicheng
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: canada_weicheng
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: canada_weicheng2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - canada_weicheng
+  uuid: canada_weicheng2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - cg_ercheng2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: cg_ercheng
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: cg_ercheng
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: cg_ercheng2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - cg_ercheng
+  uuid: cg_ercheng2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - open_chuku2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: open_chuku
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: open_chuku
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: open_chuku2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - open_chuku
+  uuid: open_chuku2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - huogui_rucang2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: huogui_rucang
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: huogui_rucang
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: huogui_rucang2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - huogui_rucang
+  uuid: huogui_rucang2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - ercheng_zhuanyun2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: ercheng_zhuanyun
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: ercheng_zhuanyun
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ercheng_zhuanyun2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - ercheng_zhuanyun
+  uuid: ercheng_zhuanyun2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - foxrigde_tuopan2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_tuopan
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_tuopan
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: foxrigde_tuopan2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - foxridge_tuopan
+  uuid: foxrigde_tuopan2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - flt_ltl2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: foxridge_ftl_ltl
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: foxridge_ftl_ltl
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: flt_ltl2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - foxridge_ftl_ltl
+  uuid: flt_ltl2ck
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - canada_up_fee2ck
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: canada_up_fee
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_logistics
+  uuid: canada_up_fee
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: canada_up_fee2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - canada_up_fee
+  uuid: canada_up_fee2ck
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2024-12-31 06:34:47.400673+00:00'
+data_integration: null
+description: 物流各费用
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: logistics_fee
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- logistics
+type: python
+uuid: logistics_fee
+variables_dir: /home/src/mage_data/etl
+widgets: []

@@ -1,0 +1,53 @@
+-- Docs: https://docs.mage.ai/guides/sql-blocks
+insert into rs_ods.initial_msku_product_id_combination_id_jdy(
+    creator,
+    updater,
+    deleter,
+    create_time,
+    update_time,
+    delete_time,
+    createdate,
+    msku,
+    product_id_combination_id,
+    platform,
+    platform_code,
+    shop,
+    shop_code,
+    site,
+    site_code,
+    project_leader,
+    msku_manager,
+    default_value,
+    _id,
+    app_id,
+    entry_id,
+    _version,
+    is_deleted
+)   select
+    creator,
+    updater,
+    deleter,
+    if(empty(createtime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(createtime), 'Asia/Shanghai')) AS createtime,
+    if(empty(updatetime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(updatetime), 'Asia/Shanghai')) AS updatetime,
+    if(empty(deletetime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(deletetime), 'Asia/Shanghai')) AS deletetime,
+    if(empty(createdate),NULL,toTimeZone(parseDateTimeBestEffortOrNull(createdate), 'Asia/Shanghai')) AS createdate,
+    msku,
+    product_id_combination_id,
+    platform,
+    platform_code,
+    shop,
+    shop_code,
+    site,
+    site_code,
+    project_leader,
+    msku_manager,
+    default_value,
+    _id,
+    appid,
+    entryid,
+    (toUnixTimestamp(now()) * 1000000000), 
+    0 
+    from {{ df_1 }};
+
+
+optimize table rs_ods.initial_msku_product_id_combination_id_jdy;

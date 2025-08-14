@@ -1,0 +1,25 @@
+version: '3'
+services:
+  magic:
+    image: mageai/mageai:latest
+    # cpuset: "0-8"
+    command: mage start ${PROJECT_NAME}
+    env_file:
+      - .env
+    build:
+      context: .
+    deploy:
+      resources:
+        limits:
+          cpus: "16"
+          memory: 60G
+        reservations:
+          memory: 20G
+    environment:
+      USER_CODE_PATH: /home/src/etl
+      ENV: prod
+    ports:
+      - 6789:6789
+    volumes:
+      - .:/home/src/
+    restart: on-failure:5

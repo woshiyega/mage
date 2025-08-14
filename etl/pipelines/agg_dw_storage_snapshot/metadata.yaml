@@ -1,0 +1,135 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: snapshot_agg_dw_storage
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - check_agg_dw_storage_snapshot
+  uuid: snapshot_agg_dw_storage
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - snapshot_agg_dw_storage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: check_agg_dw_storage_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: check_agg_dw_storage_snapshot
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - snapshot_agg_storage_report
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: check_agg_storage_report
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: check_agg_storage_report
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: snapshot_agg_storage_report
+  retry_config: null
+  status: failed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - check_agg_storage_report
+  uuid: snapshot_agg_storage_report
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: snapshot_required
+  retry_config: null
+  status: updated
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - snapshot_agg_dw_storage
+  - snapshot_agg_storage_report
+  uuid: snapshot_required
+created_at: '2024-09-03 03:51:12.472752+00:00'
+data_integration: null
+description: 库存报表快照
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: agg_dw_storage_snapshot
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- storage
+type: python
+uuid: agg_dw_storage_snapshot
+variables_dir: /home/src/mage_data/etl
+widgets: []

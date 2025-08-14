@@ -1,0 +1,130 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/load_product_id_level_entry.sql
+    file_source:
+      path: data_loaders/load_product_id_level_entry.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - product_id_level_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_Product ID Level entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_product_id_level_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/load_product_id_level_widgets.sql
+    file_source:
+      path: data_loaders/load_product_id_level_widgets.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - product_id_level_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_Product ID Level widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_product_id_level_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/product_id_level_data.py
+    file_source:
+      path: transformers/product_id_level_data.py
+  downstream_blocks:
+  - to_ck_cluster_product_id_level_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Product ID Level data
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_product_id_level_entry
+  - load_product_id_level_widgets
+  uuid: product_id_level_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_product_id_level_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_product_id_level_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster_product_id_level_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_id_level_data
+  uuid: to_ck_cluster_product_id_level_jdy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-03-05 09:49:57.743603+00:00'
+data_integration: null
+description: 商品ID等级
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: Product ID Level
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: product_id_level
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

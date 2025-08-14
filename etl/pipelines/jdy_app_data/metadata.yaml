@@ -1,0 +1,1018 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_jdy_app_list
+  - jdy_entry_list
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_app_list
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_app_list
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: jdy_app_list
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_jdy_app_list.sql
+    file_source:
+      path: data_exporters/to_ck_jdy_app_list.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_jdy_app_list
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_app_list
+  - product_sku_initial
+  uuid: to_ck_jdy_app_list
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_jdy_entry_list
+  - jdy_entry_widgets
+  - jdy_entry_crm_tag_en2cn
+  - jdy_entry_composite_part_number
+  - jdy_entry_product_listing_summary
+  - jdy_entry_ticket_info
+  - pricing_jdy
+  - pvp_audit_updates_jdy
+  - pvp_sample_order_pos_jdy
+  - pvp_sample_requests_jdy
+  - pbsi_health_report_jdy
+  - wv_identification
+  - modification_product_id_combination_id_msku
+  - product_output_one_on_one_addition
+  - product_category
+  - product_sku_initial
+  - allocation_ratio_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_list
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_app_list
+  uuid: jdy_entry_list
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_entry_ticket_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_ticket_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: jdy_entry_ticket_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_entry_ticket_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_ticket_info
+  uuid: to_ck_entry_ticket_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_entry_product_listings_summary
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_product_listing_summary
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: jdy_entry_product_listing_summary
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_entry_product_listings_summary
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_product_listing_summary
+  uuid: to_ck_entry_product_listings_summary
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_crm_tag_en2cn
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_crm_tag_en2cn
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: jdy_entry_crm_tag_en2cn
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_tag_en2cn
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_crm_tag_en2cn
+  uuid: to_ck_crm_tag_en2cn
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_jdy_entry_list
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_list
+  uuid: to_ck_jdy_entry_list
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - jdy_entry_crm_tag_en2cn
+  - jdy_entry_composite_part_number
+  - jdy_entry_product_listing_summary
+  - jdy_entry_ticket_info
+  - pricing_jdy
+  - pvp_audit_updates_jdy
+  - pvp_sample_order_pos_jdy
+  - pvp_sample_requests_jdy
+  - to_ck__jdy_entry_widgets
+  - pbsi_health_report_jdy
+  - wv_identification
+  - modification_product_id_combination_id_msku
+  - product_output_one_on_one_addition
+  - product_category
+  - product_sku_initial
+  - allocation_ratio_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  uuid: jdy_entry_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_jdy_entry_composite_part_number
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_entry_composite_part_number
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: jdy_entry_composite_part_number
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - brilliant_artificer
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_jdy_entry_composite_part_number
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_composite_part_number
+  uuid: to_ck_jdy_entry_composite_part_number
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: brilliant artificer
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_jdy_entry_composite_part_number
+  uuid: brilliant_artificer
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck _jdy_entry_widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_entry_widgets
+  uuid: to_ck__jdy_entry_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_pricing_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pricing_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: pricing_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_pricing_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - pricing_jdy
+  uuid: to_ck_pricing_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_pvp_sample_requests_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pvp_sample_requests_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: pvp_sample_requests_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_pvp_sample_requests_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - pvp_sample_requests_jdy
+  uuid: to_ck_pvp_sample_requests_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_pvp_sample_order_pos_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pvp_sample_order_pos_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: pvp_sample_order_pos_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_pvp_sample_order_pos_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - pvp_sample_order_pos_jdy
+  uuid: to_ck_pvp_sample_order_pos_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_pvp_audit_updates_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pvp_audit_updates_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: pvp_audit_updates_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_pvp_audit_updates_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - pvp_audit_updates_jdy
+  uuid: to_ck_pvp_audit_updates_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_pbsi_health_report_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pbsi_health_report_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: pbsi_health_report_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_pbsi_health_report_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_pbsi_health_report_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_pbsi_health_report_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - pbsi_health_report_jdy
+  uuid: to_ck_pbsi_health_report_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/wv_identification.py
+    file_source:
+      path: transformers/wv_identification.py
+  downstream_blocks:
+  - to_ck_wv_identification
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: wv_identification
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: wv_identification
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_path: data_exporters/to_ck_wv_identification.sql
+    file_source:
+      path: data_exporters/to_ck_wv_identification.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_wv_identification
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - wv_identification
+  uuid: to_ck_wv_identification
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_modification_product_id_combination_id_msku
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Modification_Product ID_Combination ID_MSKU
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: modification_product_id_combination_id_msku
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_modification_product_id_combination_id_msku.sql
+    file_source:
+      path: data_exporters/to_ck_modification_product_id_combination_id_msku.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_cluster_modification_product_id_combination_id_msku
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_Modification_Product ID_Combination ID_MSKU
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - modification_product_id_combination_id_msku
+  uuid: to_ck_modification_product_id_combination_id_msku
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+    file_path: transformers/product_output_one_on_one_addition.py
+    file_source:
+      path: transformers/product_output_one_on_one_addition.py
+  downstream_blocks:
+  - to_ck_product_output_one_on_one_addition_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Product output one on one addition
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: product_output_one_on_one_addition
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_cluster_product_output_one_on_one_addition_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_product_output_one_on_one_addition_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_output_one_on_one_addition
+  uuid: to_ck_product_output_one_on_one_addition_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_product_category
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: Product Category
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: product_category
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_cluster_product_category
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_Product Category
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_category
+  uuid: to_ck_product_category
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - product_sku_initial2ck
+  - to_ck_jdy_app_list
+  - product_sku_inital2cluster
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: product_sku_initial
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: product_sku_initial
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: product_sku_initial2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - product_sku_initial
+  uuid: product_sku_initial2ck
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - ratio2ck
+  - ratio2cluster
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: allocation_ratio_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_entry_list
+  - jdy_entry_widgets
+  uuid: allocation_ratio_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ratio2ck
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - allocation_ratio_jdy
+  uuid: ratio2ck
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_product_category.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_product_category.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster_Product Category
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_product_category
+  uuid: to_ck_cluster_product_category
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_product_output_one_on_one_addition_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_product_output_one_on_one_addition_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster product_output_one_on_one_addition_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_product_output_one_on_one_addition_jdy
+  uuid: to_ck_cluster_product_output_one_on_one_addition_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_modification_product_id_combination_id_msku.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_modification_product_id_combination_id_msku.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster Modification_Product ID_Combination ID_MSKU
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_modification_product_id_combination_id_msku
+  uuid: to_ck_cluster_modification_product_id_combination_id_msku
+- all_upstream_blocks_executed: true
+  color: yellow
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: product_sku_inital2cluster
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - product_sku_initial
+  uuid: product_sku_inital2cluster
+- all_upstream_blocks_executed: true
+  color: yellow
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ratio2cluster
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - allocation_ratio_jdy
+  uuid: ratio2cluster
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - modification_product_id_combination_id_msku
+  - product_output_one_on_one_addition
+  - product_category
+  uuid: check_empty_df
+created_at: '2025-01-14 01:29:54.300402+00:00'
+data_integration: null
+description: 简道云API数据集成
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: jdy_app_data
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: jdy_app_data
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

@@ -1,0 +1,142 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - jdy_load_inventory_america_statistics_jdy_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_inventory_america_statistics_jdy_entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_inventory_america_statistics_jdy_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - jdy_load_inventory_america_statistics_jdy_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_inventory_america_statistics_jdy_widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_inventory_america_statistics_jdy_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - to_ck_inventory_america_statistics_jdy
+  - to_ck_cluster_inventory_america_statistics_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_load_inventory_america_statistics_jdy_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_load_inventory_america_statistics_jdy_entry
+  - jdy_load_inventory_america_statistics_jdy_widgets
+  uuid: jdy_load_inventory_america_statistics_jdy_data
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck inventory_america_statistics_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_load_inventory_america_statistics_jdy_data
+  uuid: to_ck_inventory_america_statistics_jdy
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck cluster inventory_america_statistics_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_load_inventory_america_statistics_jdy_data
+  uuid: to_ck_cluster_inventory_america_statistics_jdy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-02-20 03:44:53.779123+00:00'
+data_integration: null
+description: 美国库存统计
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: inventory_america_statistics_jdy
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: inventory_america_statistics_jdy
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

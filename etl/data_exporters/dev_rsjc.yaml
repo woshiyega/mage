@@ -1,0 +1,8 @@
+config:
+  database: e_rsjc
+  host: 192.168.31.61
+  password: clickhouse_replica
+  port: 23306
+  username: cksync
+  use_lowercase: true
+destination: mysql

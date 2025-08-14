@@ -1,0 +1,196 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - check_ck_temu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_temu_filename
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_temu_filename
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - read_excel_temu
+  - initial_job_temu
+  - finish_job_temu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: check_ck_temu
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - load_temu_filename
+  uuid: check_ck_temu
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: initial_job_temu
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - check_ck_temu
+  uuid: initial_job_temu
+- all_upstream_blocks_executed: false
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - eport2ck_temu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: read_excel_temu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - check_ck_temu
+  uuid: read_excel_temu
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: refund_invoice_temu_upload
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - group_by_insert
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: eport2ck_temu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - read_excel_temu
+  uuid: eport2ck_temu
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: finish_job_temu
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - check_ck_temu
+  - group_by_insert
+  uuid: finish_job_temu
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+  downstream_blocks:
+  - finish_job_temu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: group_by_insert
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - eport2ck_temu
+  uuid: group_by_insert
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - check_ck_temu
+  - read_excel_temu
+  uuid: check_empty_df
+created_at: '2024-12-20 07:19:01.364536+00:00'
+data_integration: null
+description: 从Minio获取Temu退款数据
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: load_temu_refund
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- refund_upload
+type: python
+uuid: load_temu_refund
+variables_dir: /home/src/mage_data/etl
+widgets: []

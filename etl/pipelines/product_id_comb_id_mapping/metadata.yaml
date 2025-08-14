@@ -1,0 +1,138 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - trans_product_id_comb_id
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: product_id_comb_id_entry_load
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: product_id_comb_id_entry_load
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - trans_product_id_comb_id
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: product_id_comb_id_wedgets_load
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: product_id_comb_id_wedgets_load
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - export_product_id_comb_id2ck
+  - export_product_id_comb_id2cluster
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: trans_product_id_comb_id
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - product_id_comb_id_entry_load
+  - product_id_comb_id_wedgets_load
+  uuid: trans_product_id_comb_id
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export_product_id_comb_id2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - trans_product_id_comb_id
+  uuid: export_product_id_comb_id2ck
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export_product_id_comb_id2cluster
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - trans_product_id_comb_id
+  uuid: export_product_id_comb_id2cluster
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-03-13 12:32:18.095624+00:00'
+data_integration: null
+description: 商品ID-组合ID-对应关系表
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: product_id_comb_id_mapping
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: product_id_comb_id_mapping
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

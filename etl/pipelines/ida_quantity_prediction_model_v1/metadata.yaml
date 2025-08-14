@@ -1,0 +1,266 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - order_data_prepare
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_order_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_order_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - session_data_prepare
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_session_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_session_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - data_merge
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: session_data_prepare
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_session_data
+  uuid: session_data_prepare
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - data_merge
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: order_data_prepare
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_order_data
+  uuid: order_data_prepare
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - sample_generation
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: data_merge
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - order_data_prepare
+  - session_data_prepare
+  uuid: data_merge
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: transformers/sample_generation.py
+    file_source:
+      path: transformers/sample_generation.py
+  downstream_blocks:
+  - feature_engineering
+  - export_sample_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: sample_generation
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - data_merge
+  uuid: sample_generation
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_sample_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - sample_generation
+  uuid: export_sample_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - prediction
+  - modeling_y30
+  - export_feature_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: feature_engineering
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - sample_generation
+  uuid: feature_engineering
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: feature_analysis
+  retry_config: null
+  status: updated
+  timeout: null
+  type: scratchpad
+  upstream_blocks: []
+  uuid: feature_analysis
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_feature_data
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - feature_engineering
+  uuid: export_feature_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: script
+  retry_config: null
+  status: updated
+  timeout: null
+  type: scratchpad
+  upstream_blocks: []
+  uuid: script
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: stats
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - prediction
+  uuid: stats
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_path: transformers/modeling_y30.py
+    file_source:
+      path: transformers/modeling_y30.py
+  downstream_blocks:
+  - prediction
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: modeling_y30
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - feature_engineering
+  uuid: modeling_y30
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - stats
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: prediction
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - feature_engineering
+  - modeling_y30
+  uuid: prediction
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-02-28 09:11:11.027431+00:00'
+data_integration: null
+description: quantity prediction model for rsjc on msku/pid
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: ida_quantity_prediction_model_v1
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- marketing
+type: python
+uuid: ida_quantity_prediction_model_v1
+variables_dir: /home/src/mage_data/etl
+widgets: []

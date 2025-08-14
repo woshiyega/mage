@@ -1,0 +1,300 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - reviews_to_translate_amz
+  - reviews_to_translate_wayfair
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: reviews_translation_done_amz
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: reviews_translation_done_amz
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - ck_reviews_to_translate_amz
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_asin_listing_name
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_asin_listing_name
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - reviews_to_translate_merged
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: reviews_to_translate_wayfair
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - reviews_translation_done_amz
+  uuid: reviews_to_translate_wayfair
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - google_translate
+  - qxzg_translate
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: reviews_to_translate_merged
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - reviews_to_translate_wayfair
+  - ck_reviews_to_translate_amz
+  uuid: reviews_to_translate_merged
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - merge_translation
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: qxzg_translate
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - reviews_to_translate_merged
+  uuid: qxzg_translate
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - to_ck_translation
+  - to_cluseter_translation
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: merge_translation
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - qxzg_translate
+  - google_translate
+  uuid: merge_translation
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws_cluster
+    data_provider_table: crm_review_translation
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_cluseter_translation
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_translation
+  uuid: to_cluseter_translation
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - ck_reviews_to_translate_amz
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_product_name
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_product_name
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_reviews_to_translate_amz
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: reviews_to_translate_amz
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - reviews_translation_done_amz
+  uuid: reviews_to_translate_amz
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - reviews_to_translate_merged
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_reviews_to_translate_amz
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - reviews_to_translate_amz
+  - load_asin_listing_name
+  - load_product_name
+  uuid: ck_reviews_to_translate_amz
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    export_write_policy: replace
+  downstream_blocks:
+  - merge_translation
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: google_translate
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - reviews_to_translate_merged
+  uuid: google_translate
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws_dev
+    data_provider_table: crm_review_translation
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_translation
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_translation
+  uuid: to_ck_translation
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config:
+  on_pipeline_run_limit_reached: skip
+  pipeline_run_limit: 1
+  pipeline_run_limit_all_triggers: 1
+conditionals: []
+created_at: '2025-01-13 06:57:01.081108+00:00'
+data_integration: null
+description: 提取亚马逊及WAYFAIR平台评论并翻译为中文（依赖智光平台翻译API）。数据已同步集群。
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_review_translation
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_review_translation
+variables:
+  qxzg_api: http://192.168.31.54/zg-plat/v1/workflows/run
+  qxzg_api_key: app-aXHL5AOkNclgOrpxHc4m8Y4L
+variables_dir: /home/src/mage_data/etl
+widgets: []

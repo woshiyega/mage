@@ -1,0 +1,163 @@
+select 
+concat('fo-', ood.id) id,
+ood.source_channel sales_channel,
+ood.shop_name shop_name,
+ood.shop_id shop_id,
+oi.ordering_time purchase_date,
+oi.ordering_market_time purchase_date_market,
+if(oi.platform_id IN ('SHOPIFY', 'SHOPLINE', 'TEAPPLIX'), oi.platform_order_number, oi.platform_order_id) order_id,
+ood.management_status status,
+oli.msku msku,
+ood.sku product,
+ood.sku sku,
+oli.buy_quantity quantity_ordered,
+oi.currency currency_code,
+'MFN' ship_fulfillment,
+ifnull(ood.shipping_amount,0) shipping_price,
+ifnull(ood.amount,0) sku_price,
+ifnull(ood.amount,0)-ifnull(ood.discount,0)+ifnull(ood.shipping_amount,0) sku_sale,
+ifnull(ood.amount,0)-ifnull(ood.discount,0)+ifnull(ood.shipping_amount,0)-ifnull(oi.refunded_total_amount,0) sku_net_sale,
+ifnull(ood.discount,0) promotion_discount, 
+'' promotion_type_name,
+0 returns,
+cast(NULL as date) returns_date,
+ifnull(oi.order_refund_status,0) is_refund,
+ifnull(oi.refunded_total_amount,0) refund,
+ood.order_code order_code,
+ood.logistics_channel_name logistics_channel_name,
+ood.warehouse_name warehouse_name,
+ood.delivery_status_name delivery_status_name,
+ood.shipped_time shipped_time,
+ood.logistics_name logistics_name,
+ood.tracking_no tracking_no,
+ood.address receive_address,
+ood.area area,
+ood.street street,
+ood.house_number house_number,
+ood.city city,
+oi.receiver_address_state province,
+ood.receive_postal_code receive_postal_code,
+oi.receiver_address_country country,
+oi.receiver_mobile_phone receive_phone,
+oi.buyer_account_name buyer_name,
+oi.buyer_account_email buyer_email,
+oi.buyer_message note,
+'待定' warehouse_district,
+oi.UPDATED_TIME update_date
+from e_multiplatform.order_info oi 
+left join e_multiplatform.order_line_info oli
+on oi.id = oli.order_id 
+left join rs_ods.oms_order_delivery_v ood 
+on (ood.source_code =  oi.platform_order_number) AND ood.source_line_no=oli.platform_order_line_id and ood.erp_order_line_no=oli.id 
+where concat('fo-', ood.id) !='fo-0' and oi.ordering_market_time>'2024-07-29' and oi.platform_id IN ('SHOPIFY', 'SHOPLINE', 'TEAPPLIX')
+and oi.platform_order_number in (select order_id from {{ df_1 }})
+union all
+select 
+concat('fo-', ood.id) id,
+ood.source_channel sales_channel,
+ood.shop_name shop_name,
+ood.shop_id shop_id,
+oi.ordering_time purchase_date,
+oi.ordering_market_time purchase_date_market,
+oi.platform_order_id order_id,
+ood.management_status status,
+oli.msku msku,
+ood.sku product,
+ood.sku sku,
+oli.buy_quantity quantity_ordered,
+oi.currency currency_code,
+'MFN' ship_fulfillment,
+ifnull(esout.shipping_cost,0) shipping_price,
+ifnull(ood.amount,0)-ifnull(esout.shipping_cost,0)+ifnull(esout.discount,0) sku_price,
+ifnull(ood.amount,0) sku_sale,
+ifnull(ood.amount,0)-ifnull(oi.refunded_total_amount,0) sku_net_sale,
+ifnull(esout.discount,0) promotion_discount, 
+'' promotion_type_name,
+0 returns,
+cast(NULL as date) returns_date,
+ifnull(oi.order_refund_status,0) is_refund,
+ifnull(oi.refunded_total_amount,0) refund,
+ood.order_code order_code,
+ood.logistics_channel_name logistics_channel_name,
+ood.warehouse_name warehouse_name,
+ood.delivery_status_name delivery_status_name,
+ood.shipped_time shipped_time,
+ood.logistics_name logistics_name,
+ood.tracking_no tracking_no,
+ood.address receive_address,
+ood.area area,
+ood.street street,
+ood.house_number house_number,
+ood.city city,
+oi.receiver_address_state province,
+ood.receive_postal_code receive_postal_code,
+oi.receiver_address_country country,
+oi.receiver_mobile_phone receive_phone,
+oi.buyer_account_name buyer_name,
+oi.buyer_account_email buyer_email,
+oi.buyer_message note,
+'待定' warehouse_district,
+oi.UPDATED_TIME update_date
+from e_multiplatform.order_info oi 
+left join e_multiplatform.order_line_info oli
+on oi.id = oli.order_id 
+left join rs_ods.oms_order_delivery_v ood 
+on (ood.source_code =  oi.platform_order_id) AND ood.source_line_no=oli.platform_order_line_id and ood.erp_order_line_no=oli.id 
+left join {{ df_2 }} esout
+on oi.platform_order_id = esout.order_id and oli.msku = esout.msku
+where concat('fo-', ood.id) !='fo-0' and oi.ordering_market_time>'2024-07-29' and oi.platform_id = 'TIKTOK'
+and oi.platform_order_id in (select order_id from {{ df_1 }})
+union all
+select 
+concat('fo-', ood.id) id,
+ood.source_channel sales_channel,
+ood.shop_name shop_name,
+ood.shop_id shop_id,
+if(oi.platform_id in ('SHEIN', 'SHEIN_POP_MANAGED'), oi.order_allocate_time, oi.ordering_time) purchase_date,
+if(oi.platform_id in ('SHEIN', 'SHEIN_POP_MANAGED'), oi.order_allocate_market_time, oi.ordering_market_time) purchase_date_market,
+if(oi.platform_id IN ('SHOPIFY', 'SHOPLINE', 'TEAPPLIX'), oi.platform_order_number, oi.platform_order_id) order_id,
+ood.management_status status,
+oli.msku msku,
+ood.sku product,
+ood.sku sku,
+oli.buy_quantity quantity_ordered,
+oi.currency currency_code,
+'MFN' ship_fulfillment,
+ifnull(ood.shipping_amount,0) shipping_price,
+ifnull(ood.amount,0) sku_price,
+ifnull(ood.amount,0)-ifnull(ood.discount,0)+ifnull(ood.shipping_amount,0) sku_sale,
+ifnull(ood.amount,0)-ifnull(ood.discount,0)+ifnull(ood.shipping_amount,0)-ifnull(oi.refunded_total_amount,0) sku_net_sale,
+ifnull(ood.discount,0) promotion_discount, 
+'' promotion_type_name,
+0 returns,
+cast(NULL as date) returns_date,
+ifnull(oi.order_refund_status,0) is_refund,
+ifnull(oi.refunded_total_amount,0) refund,
+ood.order_code order_code,
+ood.logistics_channel_name logistics_channel_name,
+ood.warehouse_name warehouse_name,
+ood.delivery_status_name delivery_status_name,
+ood.shipped_time shipped_time,
+ood.logistics_name logistics_name,
+ood.tracking_no tracking_no,
+ood.address receive_address,
+ood.area area,
+ood.street street,
+ood.house_number house_number,
+ood.city city,
+oi.receiver_address_state province,
+ood.receive_postal_code receive_postal_code,
+oi.receiver_address_country country,
+oi.receiver_mobile_phone receive_phone,
+oi.buyer_account_name buyer_name,
+oi.buyer_account_email buyer_email,
+oi.buyer_message note,
+'待定' warehouse_district,
+oi.UPDATED_TIME update_date
+from e_multiplatform.order_info oi 
+left join e_multiplatform.order_line_info oli
+on oi.id = oli.order_id 
+left join rs_ods.oms_order_delivery_v ood 
+on (ood.source_code =  oi.platform_order_id) AND ood.source_line_no=oli.platform_order_line_id and ood.erp_order_line_no=oli.id 
+where concat('fo-', ood.id) !='fo-0' and oi.ordering_market_time>'2024-07-29' and oi.platform_id NOT IN ('SHOPIFY', 'SHOPLINE', 'TEAPPLIX', 'TIKTOK')
+and oi.platform_order_id in (select order_id from {{ df_1 }})

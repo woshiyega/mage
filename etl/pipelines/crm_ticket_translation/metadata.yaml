@@ -1,0 +1,131 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/load_data.sql
+    file_source:
+      path: data_loaders/load_data.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - data_translate
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/data_translate.py
+    file_source:
+      path: transformers/data_translate.py
+  downstream_blocks:
+  - to_ck_crm_review_translate
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: data_translate
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_data
+  uuid: data_translate
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_crm_review_translate.sql
+    file_source:
+      path: data_exporters/to_ck_crm_review_translate.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_ck_cluster_crm_review_translate
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_review_translate
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - data_translate
+  uuid: to_ck_crm_review_translate
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster crm_review_translate
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_crm_review_translate
+  uuid: to_ck_cluster_crm_review_translate
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config:
+  block_run_limit: 1
+  pipeline_run_limit: 1
+  pipeline_run_limit_all_triggers: 1
+conditionals: []
+created_at: '2025-02-18 09:41:28.050914+00:00'
+data_integration: null
+description: 工单翻译
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_ticket_translation
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_ticket_translation
+variables:
+  qxzg_api: http://192.168.31.54/zg-plat/v1/workflows/run
+  qxzg_api_key: app-aXHL5AOkNclgOrpxHc4m8Y4L
+variables_dir: /home/src/mage_data/etl
+widgets: []

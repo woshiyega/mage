@@ -1,0 +1,111 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_new_product_id_combination_id_msku_jdy
+  - to_ck_cluster_new_product_id_combination_id_msku_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_api
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_api
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_new_product_id_combination_id_msku_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_new_product_id_combination_id_msku_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_new_product_id_combination_id_msku_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_api
+  uuid: to_ck_new_product_id_combination_id_msku_jdy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dwd_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster_new_product_id_combination_id_msku_jdy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_api
+  uuid: to_ck_cluster_new_product_id_combination_id_msku_jdy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - to_ck_new_product_id_combination_id_msku_jdy
+  - to_ck_cluster_new_product_id_combination_id_msku_jdy
+  uuid: check_empty_df
+created_at: '2025-02-05 03:49:43.483137+00:00'
+data_integration: null
+description: 新增-【商品ID/组合ID-MSKU】
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: New Product ID Combination ID-MSKU
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: new_product_id_combination_id_msku
+variables_dir: /home/src/mage_data/etl
+widgets: []

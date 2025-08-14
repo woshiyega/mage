@@ -1,0 +1,4 @@
+config:
+  sqlalchemy_url: clickhouse://chuser:chuser_fin@192.168.31.61:18123/rs_ods
+  table_name: null
+destination: clickhouse

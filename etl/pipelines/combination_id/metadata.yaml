@@ -1,0 +1,119 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: data_loaders/load_jdy_api_combination_id_data.py
+    file_source:
+      path: data_loaders/load_jdy_api_combination_id_data.py
+  downstream_blocks:
+  - to_ck_combination_id
+  - to_ck_cluster_combination_id
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_jdy_api_Combination ID data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_jdy_api_combination_id_data
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_combination_id.sql
+    file_source:
+      path: data_exporters/to_ck_combination_id.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_Combination ID
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_jdy_api_combination_id_data
+  uuid: to_ck_combination_id
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dwd_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_combination_id.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_combination_id.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster_Combination ID
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_jdy_api_combination_id_data
+  uuid: to_ck_cluster_combination_id
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - to_ck_combination_id
+  - to_ck_cluster_combination_id
+  uuid: check_empty_df
+created_at: '2025-02-06 03:32:52.397849+00:00'
+data_integration: null
+description: 组合ID
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: Combination ID
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: combination_id
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

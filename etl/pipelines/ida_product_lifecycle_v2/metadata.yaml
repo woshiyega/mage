@@ -1,0 +1,470 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_msku_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_msku_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - merge_spu_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_gross_profit_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_gross_profit_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - merge_spu_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_label_human_review_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_label_human_review_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - export_spu_label_data
+  - export_spu_label_with_gross_profit
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: merge_spu_label
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - spu_lifecycle_label_prediction
+  - load_label_human_review_data
+  - load_spu_manager_data
+  - load_spu_status_human_data
+  - load_gross_profit_data
+  uuid: merge_spu_label
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_spu_label_with_gross_profit
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_spu_label
+  uuid: export_spu_label_with_gross_profit
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - trigger_dim_pid_lifecycle_update
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_spu_label_data
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_spu_label
+  uuid: export_spu_label_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - merge_spu_label
+  - merge_pid_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_spu_status_human_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_spu_status_human_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: transformers/extract_filter_merge_data.py
+    file_source:
+      path: transformers/extract_filter_merge_data.py
+  downstream_blocks:
+  - generate_analysis_dataset_spu
+  - generate_analysis_dataset_pid
+  - export_final_analysis_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: extract_filter_merge_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_msku_data
+  - load_traffic_data
+  - load_sku_data
+  - load_sku_pid_mapping_data
+  - load_reviews_data
+  - load_ads_data
+  - load_human_label_data
+  uuid: extract_filter_merge_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_final_analysis_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - extract_filter_merge_data
+  uuid: export_final_analysis_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_traffic_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_traffic_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: data_loaders/load_sku_data.py
+    file_source:
+      path: data_loaders/load_sku_data.py
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_sku_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_sku_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_sku_pid_mapping_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_sku_pid_mapping_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_reviews_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_reviews_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_ads_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_ads_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - extract_filter_merge_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_human_label_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_human_label_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: transformers/spu_lifecycle_label_prediction.py
+    file_source:
+      path: transformers/spu_lifecycle_label_prediction.py
+  downstream_blocks:
+  - merge_spu_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: spu_lifecycle_label_prediction
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - generate_analysis_dataset_spu
+  uuid: spu_lifecycle_label_prediction
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: transformers/generate_analysis_dataset_spu.py
+    file_source:
+      path: transformers/generate_analysis_dataset_spu.py
+  downstream_blocks:
+  - spu_lifecycle_label_prediction
+  - export_final_analysis_data_spu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: generate_analysis_dataset_spu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - extract_filter_merge_data
+  uuid: generate_analysis_dataset_spu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_final_analysis_data_spu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - generate_analysis_dataset_spu
+  uuid: export_final_analysis_data_spu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - pid_lifecycle_label_prediction
+  - export_final_analysis_data_pid
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: generate_analysis_dataset_pid
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - extract_filter_merge_data
+  uuid: generate_analysis_dataset_pid
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_final_analysis_data_pid
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - generate_analysis_dataset_pid
+  uuid: export_final_analysis_data_pid
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - merge_pid_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pid_lifecycle_label_prediction
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - generate_analysis_dataset_pid
+  uuid: pid_lifecycle_label_prediction
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - trigger_dim_pid_lifecycle_update
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: export_pid_label_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_pid_label
+  uuid: export_pid_label_data
+- all_upstream_blocks_executed: false
+  color: purple
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: trigger_dim_pid_lifecycle_update
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - export_pid_label_data
+  - export_spu_label_data
+  uuid: trigger_dim_pid_lifecycle_update
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - merge_spu_label
+  - merge_pid_label
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_spu_manager_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_spu_manager_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: transformers/merge_pid_label.py
+    file_source:
+      path: transformers/merge_pid_label.py
+  downstream_blocks:
+  - export_pid_label_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: merge_pid_label
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - pid_lifecycle_label_prediction
+  - load_spu_manager_data
+  - load_spu_status_human_data
+  uuid: merge_pid_label
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-01-14 01:46:47.431780+00:00'
+data_integration: null
+description: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: ida_product_lifecycle_v2
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- product_lifecycle
+type: python
+uuid: ida_product_lifecycle_v2
+variables_dir: /home/src/mage_data/etl
+widgets: []

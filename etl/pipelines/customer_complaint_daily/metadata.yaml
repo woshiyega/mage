@@ -1,0 +1,66 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - withered_glitter
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_file_data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_file_data
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: e_sale_customer_complaint_daily
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: withered glitter
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_file_data
+  uuid: withered_glitter
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2024-12-23 01:59:19.349576+00:00'
+data_integration: null
+description: 客诉日报
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: customer_complaint_daily
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: customer_complaint_daily
+variables_dir: /home/src/mage_data/etl
+widgets: []

@@ -1,0 +1,175 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - ckeck_ck_filename_push
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_filename_push
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_filename_push
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - load_data_push_order
+  - initial_job_push2ck
+  - finish_job2ck_push
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ckeck_ck_filename_push
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - load_filename_push
+  uuid: ckeck_ck_filename_push
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration: {}
+  downstream_blocks:
+  - export2ck_push
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load_data_push_order
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - ckeck_ck_filename_push
+  uuid: load_data_push_order
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - finish_job2ck_push
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: export2ck_push
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_data_push_order
+  uuid: export2ck_push
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: initial_job_push2ck
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - ckeck_ck_filename_push
+  uuid: initial_job_push2ck
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: finish_job2ck_push
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - export2ck_push
+  - ckeck_ck_filename_push
+  uuid: finish_job2ck_push
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: conditionals/check_empty_df.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: check_empty_df
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: conditional
+  upstream_blocks:
+  - ckeck_ck_filename_push
+  - load_data_push_order
+  uuid: check_empty_df
+created_at: '2025-02-18 02:22:00.583481+00:00'
+data_integration: null
+description: 物流推单表
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: push_order_detail
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- logistics
+type: python
+uuid: push_order_detail
+variables_dir: /home/src/mage_data/etl
+widgets: []

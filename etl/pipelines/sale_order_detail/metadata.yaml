@@ -1,0 +1,480 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - load_amz_change_records
+  - load_multiplatform_change_records
+  - load_walmart_change_records
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_oms_change_records
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_oms_change_records
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/load_amz_change_records.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_e_sale_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_amz_change_records
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - load_oms_change_records
+  uuid: load_amz_change_records
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    data_provider_table: e_sale_order_detail
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_e_sale_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: merge_e_sale_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_amz_change_records
+  uuid: merge_e_sale_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: order_detail_info_amazon
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_order_details
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_e_sale_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_e_sale_order_detail_info
+  uuid: ck_e_sale_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/load_walmart_change_records.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_walmart_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_walmart_change_records
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - load_oms_change_records
+  - load_walmart_sale_order_discount
+  uuid: load_walmart_change_records
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_walmart_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: merge_walmart_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_walmart_change_records
+  uuid: merge_walmart_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: order_detail_info_walmart
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_order_details
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_walmart_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_walmart_order_detail_info
+  uuid: ck_walmart_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/load_multiplatform_change_records.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_multiplatform_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_multiplatform_change_records
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - load_oms_change_records
+  - load_temu_sale_order_upload
+  - load_tiktok_sale_order_discount
+  uuid: load_multiplatform_change_records
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_multiplatform_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: merge_multiplatform_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_multiplatform_change_records
+  - load_tiktok_sale_order_discount
+  uuid: merge_multiplatform_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: order_detail_info_mp
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - merge_order_details
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_multiplatform_order_detail_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - merge_multiplatform_order_detail_info
+  uuid: ck_multiplatform_order_detail_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: sale_order_detail
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - updatea_order_detail_extra
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: merge_order_details
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - ck_e_sale_order_detail_info
+  - ck_walmart_order_detail_info
+  - ck_multiplatform_order_detail_info
+  uuid: merge_order_details
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: sale_order_detail_extra
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: updatea_order_detail_extra
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - merge_order_details
+  uuid: updatea_order_detail_extra
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    data_provider_table: temu_order_upload
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_temu_sale_order_upload
+  - load_multiplatform_change_records
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_temu_sale_order_upload
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_temu_sale_order_upload
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: sale_order_upload_temu
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_temu_sale_order_upload
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_temu_sale_order_upload
+  uuid: ck_temu_sale_order_upload
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_walmart_sale_order_discount_upload
+  - load_walmart_change_records
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_walmart_sale_order_discount
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_walmart_sale_order_discount
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: sale_order_upload_walmart
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_walmart_sale_order_discount_upload
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_walmart_sale_order_discount
+  uuid: ck_walmart_sale_order_discount_upload
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: mysql
+    data_provider_profile: ods
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - ck_tiktok_sale_order_discount_upload
+  - load_multiplatform_change_records
+  - merge_multiplatform_order_detail_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_tiktok_sale_order_discount
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_tiktok_sale_order_discount
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods
+    data_provider_table: sale_order_upload_tiktok
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: ck_tiktok_sale_order_discount_upload
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_tiktok_sale_order_discount
+  uuid: ck_tiktok_sale_order_discount_upload
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2024-08-12 01:57:12.656840+00:00'
+data_integration: null
+description: 销售订单明细表
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: sale_order_detail
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- sale
+type: python
+uuid: sale_order_detail
+variables:
+  date_look_back: INTERVAL 5 DAY
+variables_dir: /home/src/mage_data/etl
+widgets: []

@@ -1,0 +1,66 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - outgoing_bird
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: lyrical sorcerer
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: lyrical_sorcerer
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: e_sale_customer_complaint_details_daily_report
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: outgoing bird
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - lyrical_sorcerer
+  uuid: outgoing_bird
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2024-12-23 08:57:27.982771+00:00'
+data_integration: null
+description: 客诉明细日报
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: e_sale_customer_complaint_details_daily_report
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: e_sale_customer_complaint_details_daily_report
+variables_dir: /home/src/mage_data/etl
+widgets: []

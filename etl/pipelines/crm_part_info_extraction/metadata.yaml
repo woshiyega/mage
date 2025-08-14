@@ -1,0 +1,124 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_path: data_loaders/load_part_info_to_extract.sql
+    file_source:
+      path: data_loaders/load_part_info_to_extract.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - part_info_extraction
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_part_info_to_extract
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_part_info_to_extract
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - to_ck_part_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: part_info_extraction
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_part_info_to_extract
+  uuid: part_info_extraction
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_cluster_part_info
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - to_ck_part_info
+  uuid: to_cluster_part_info
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - to_cluster_part_info
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_part_info
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - part_info_extraction
+  uuid: to_ck_part_info
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config:
+  on_pipeline_run_limit_reached: skip
+  pipeline_run_limit: 1
+conditionals: []
+created_at: '2025-03-06 01:06:42.713814+00:00'
+data_integration: null
+description: 提取配件备注信息
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_part_info_extraction
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_part_info_extraction
+variables:
+  qxzg_api: http://192.168.31.54/zg-plat/v1/workflows/run
+  qxzg_api_key: app-U7MxZcKdl3p8TvfBVNC4A6eU
+variables_dir: /home/src/mage_data/etl
+widgets: []

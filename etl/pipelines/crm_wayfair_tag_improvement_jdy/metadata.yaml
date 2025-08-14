@@ -1,0 +1,113 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/jdy_load_customer_feedback_widgets.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - jdy_crm_tagging_improvement
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_customer_feedback_widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_customer_feedback_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - jdy_crm_tagging_improvement
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_crm_tagging_improve_entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_crm_tagging_improve_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - to_ck_crm_tagging_improve
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_crm_tagging_improvement
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_crm_tagging_improve_entry
+  - jdy_load_customer_feedback_widgets
+  uuid: jdy_crm_tagging_improvement
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_tagging_improve
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_crm_tagging_improvement
+  uuid: to_ck_crm_tagging_improve
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-01-15 02:03:06.478073+00:00'
+data_integration: null
+description: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_wayfair_tag_improvement_jdy
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: crm_wayfair_tag_improvement_jdy
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

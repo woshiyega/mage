@@ -1,0 +1,31 @@
+-- Docs: https://docs.mage.ai/guides/sql-blocks
+select 
+ order_code,
+	source_code,
+	payment_time,
+	so_order_code,
+	warehouse_id,
+	warehouse_name,
+	delivery_status,
+	fo_order_code,
+	logistics_channel_name,
+	logistics_name,
+	tracking_no,
+	sku,
+	amount,
+	expected_quantity,
+	unit_price,
+	discount,
+	shipped_time,
+	address,
+	area,
+	street,
+	house_number,
+	city,
+	province,
+	receive_postal_code,
+	country,
+	receive_phone,
+	delivery_status_name
+from oms_order_delivery
+where source_code in {{ df_1 }}

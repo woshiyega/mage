@@ -1,0 +1,46 @@
+-- Docs: https://docs.mage.ai/guides/sql-blocks
+insert into rs_ods.inventory_canadian_statistics_jdy(
+    _id,
+    serial_number,
+    sku,
+    sku2,
+    product_line,
+    style,
+    price,
+    montreal_warehouse_available_inventory_sale,
+    montreal_warehouse_not_listed_yet,
+    montreal_warehouse_secondary_transfer_inventory,
+    inventory_in_transit_by_sea_freight,
+    atc_yvr1_available_inventory,
+    atc_yvr1_warehouse_not_listed,
+    atc_yvr1_secondary_transfer_inventory,
+    total_sellable_inventory,
+    total_inventory_quantity_in_stock_in_transit,
+    total_inventory_value_in_stock_in_transit,
+    snapshot,
+    _version,
+    is_deleted
+)   select
+    _id,
+    serial_number,
+    sku,
+    sku2,
+    product_line,
+    style,
+    price,
+    montreal_warehouse_available_inventory_for_sale,
+    montreal_warehouse_not_listed_yet,
+    montreal_warehouse_secondary_transfer_inventory,
+    inventory_in_transit_by_sea_freight,
+    atc_yvr1_available_inventory,
+    atc_yvr1_warehouse_not_listed,
+    atc_yvr1_secondary_transfer_inventory,
+    total_sellable_inventory,
+    total_inventory_quantity_in_stock_in_transit,
+    total_inventory_value_in_stock_in_transit,
+    snapshot,
+    (toUnixTimestamp(now()) * 1000000000), 
+    0 
+    from {{ df_1 }}
+
+

@@ -1,0 +1,48 @@
+-- Docs: https://docs.mage.ai/guides/sql-blocks
+insert into rs_ods.inventory_In_transit_unshelved_section_overseas_warehouse_jdy(
+    _id,
+    creator,
+    updater,
+    deleter,
+    create_time,
+    update_time,
+    delete_time,
+    sku,
+    g_sku,
+    alla1,
+    amerlife_nj,
+    ca_1375,
+    ga_1,
+    hytx19,
+    mem_1,
+    blank,
+    total,
+    appid,
+    entryid,
+    _version,
+    is_deleted
+)
+select 
+    _id,
+    creator,
+    updater,
+    deleter,
+    if(empty(createtime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(createtime), 'Asia/Shanghai')) AS createtime,
+    if(empty(updatetime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(updatetime), 'Asia/Shanghai')) AS updatetime,
+    if(empty(deletetime),NULL,toTimeZone(parseDateTimeBestEffortOrNull(deletetime), 'Asia/Shanghai')) AS deletetime,
+    sku,
+    g_sku,
+    alla1,
+    amerlife_nj,
+    ca_1375,
+    ga_1,
+    hytx19,
+    mem_1,
+    blank,
+    total,
+    appid,
+    entryid,
+   (toUnixTimestamp(now()) * 1000000000), 
+   0
+   from {{ df_1 }};
+   optimize table rs_ods.inventory_In_transit_unshelved_section_overseas_warehouse_jdy;

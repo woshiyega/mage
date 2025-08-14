@@ -1,0 +1,3 @@
+select platform, id, review_id, category, category_name, asin, listing_name, product, product_name, uname, title, content, title_trans, content_trans, toString(star) star, toString(star_final) star_final, review_date, update_date from {{ df_1 }}
+-- UNION ALL 
+-- select platform, id, review_id, category, category_name, asin, listing_name, product, product_name, uname, title, content, title_trans, content_trans, toString(star) star, toString(star_final) star_final, review_date, update_date from {{ df_1 }}

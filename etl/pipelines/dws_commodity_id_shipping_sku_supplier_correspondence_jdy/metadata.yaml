@@ -1,0 +1,130 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_entry.sql
+    file_source:
+      path: data_loaders/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_entry.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondence_widgets.sql
+    file_source:
+      path: data_loaders/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondence_widgets.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondence_widgets
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondence_widgets
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data.py
+    file_source:
+      path: transformers/jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data.py
+  downstream_blocks:
+  - to_ck_cluster__dws_commodity_id_shipping_sku_supplier_correspondence_jdy
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_entry
+  - jdy_load_dws_commodity_id_shipping_sku_supplier_correspondence_widgets
+  uuid: jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster__dws_commodity_id_shipping_sku_supplier_correspondence_jdy.sql
+    file_source:
+      path: data_exporters/to_ck_cluster__dws_commodity_id_shipping_sku_supplier_correspondence_jdy.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster  dws_commodity_id_shipping_sku_supplier_correspondence_jdy
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - jdy_load_dws_commodity_id_shipping_sku_supplier_correspondencel_data
+  uuid: to_ck_cluster__dws_commodity_id_shipping_sku_supplier_correspondence_jdy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-03-06 06:11:16.842367+00:00'
+data_integration: null
+description: '*【商品ID-发货SKU-供应商】-对应关系表*'
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: dws_commodity_id_shipping_sku_supplier_correspondence_jdy
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: dws_commodity_id_shipping_sku_supplier_correspondence_jdy
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

@@ -1,0 +1,55 @@
+-- Docs: https://docs.mage.ai/guides/sql-blocks
+INSERT INTO rs_dw.agg_dw_storage
+            (snapshot, id, `仓库`, warehouse_id, platform_code, `type`, parent_type, 
+            `所属日期`, SKU, seller_sku, `SKU描述`, SPU, `一级品类`, `二级品类`,  `款型等级`, `产品分级`, `淡旺季属性`, `SKU开发日期`, `销售负责人`, `待出运量`, `待入库量`, `已发货量`, `在途量`, `良品量`, `次品量`, `在库量`, `已废弃字段`, `预占量`, `处理中(FBA)`, `已发货(FBA)`, `正在接收(FBA)`, `未处理预占`, `已处理预占`, `占用量`, `可用量`, `总库存`, `采购计划量`, `采购量`, `调拨计划量`, `交货量`, `SKU采购成本`, `头程成本`, compute_ps, compute_pses, update_time)
+            select 
+                now() as snapshot,
+            	es.id as id,
+            	ew.name as `仓库`,
+            	es.warehouse_id as warehouse_id,
+            	ew.platform_code as platform_code,
+            	ew.`type` as type,
+            	ew.parent_type as parent_type,
+            	current_date() as `所属日期`,
+            	es.product  as SKU,
+            	es.seller_sku as seller_sku,
+            	ep.description `SKU描述`,
+            	pi2.spu as SPU,
+            	pi2.`category_level1` as `一级品类`,
+            	pi2.`category_level2` as `二级品类`,
+            	pi2.maturity as `款型等级`,
+            	pi2.grade as `产品分级`,
+            	pi2.seasonality as `淡旺季属性`,
+            	pi2.add_date as `SKU开发日期`,
+            	pi2.operation_manager as `销售负责人`,
+            	es.erp_wait_shipped as `待出运量`,
+            	es.erp_receiving as `待入库量`,
+            	es.erp_shipped as `已发货量`,
+            	es.erp_receiving+es.erp_shipped as `在途量`,
+            	es.fulfillable_quantity as `良品量`,
+            	es.unsellable_quantity as `次品量`,
+            	es.fulfillable_quantity+es.unsellable_quantity as `在库量`,
+            	es.transfer_quantity as `已废弃字段`,
+            	es.reserved_quantity as `预占量`,
+            	es.working_quantity as `处理中(FBA)`,
+            	es.shipped_quantity as `已发货(FBA)`,
+            	es.receiving_quantity as `正在接收(FBA)`,
+            	es.reserved_untreated as `未处理预占`, 
+            	es.reserved_processed as `已处理预占`,
+            	es.reserved_untreated+es.reserved_processed as `占用量`,
+            	es.fulfillable_quantity - es.reserved_processed as `可用量`,	
+            	es.erp_wait_shipped+es.erp_receiving+es.erp_shipped+es.fulfillable_quantity+es.unsellable_quantity as `总库存`,
+            	es.plan_quantity as `采购计划量`,
+            	es.order_quantity as `采购量`,
+            	es.erp_working as `调拨计划量`,
+            	es.lot_no_quantity as `交货量`,
+            	es.purchase_cost as `SKU采购成本`,
+            	es.arrive_cost as `头程成本`,
+            	es.compute_ps as compute_ps,
+            	es.compute_pses as compute_pses,
+            	es.update_time as update_time
+            from 
+            rs_ods.vw_e_storage as es left join e_rsjc.e_warehouse ew  on es.warehouse_id  = ew.id 
+            inner join e_rsjc.e_product ep on (es.product=ep.sku)
+            left join e_rsjc.e_product_category epc on (ep.category = epc.value)
+            left join rs_dw.product_info pi2 on (es.product=pi2.sku)

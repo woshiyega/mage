@@ -1,0 +1,177 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_rs_dw_product_pid_cid_msku_mapping.sql
+    file_source:
+      path: data_exporters/to_ck_rs_dw_product_pid_cid_msku_mapping.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck rs_dw.product_pid_cid_msku_mapping
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks: []
+  uuid: to_ck_rs_dw_product_pid_cid_msku_mapping
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/load_e_product_mapping_widgets.sql
+    file_source:
+      path: data_loaders/load_e_product_mapping_widgets.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - load_e_product_mapping_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_e_product_mapping widgets
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_e_product_mapping_widgets
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_loaders/load_e_product_mapping_entry.sql
+    file_source:
+      path: data_loaders/load_e_product_mapping_entry.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - load_e_product_mapping_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_e_product mapping entry
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_e_product_mapping_entry
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: append
+    file_path: transformers/load_e_product_mapping_data.py
+    file_source:
+      path: transformers/load_e_product_mapping_data.py
+  downstream_blocks:
+  - eccentric_wizard
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: load e_product mapping data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_e_product_mapping_entry
+  - load_e_product_mapping_widgets
+  uuid: load_e_product_mapping_data
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: eccentric wizard
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_e_product_mapping_data
+  uuid: eccentric_wizard
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_cluster
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_cluster_product_pid_cid_msku_mapping.sql
+    file_source:
+      path: data_exporters/to_ck_cluster_product_pid_cid_msku_mapping.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_cluster_product_pid_cid_msku_mapping
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks: []
+  uuid: to_ck_cluster_product_pid_cid_msku_mapping
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-02-07 07:36:40.164279+00:00'
+data_integration: null
+description: MSKU 商品ID 组合ID 映射
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: MSKU Product ID Combination ID Mapping
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- 简道云
+type: python
+uuid: msku_product_id_combination_id_mapping
+variables:
+  bearer: Bearer eCG8nm46n6ajtK7RJBf4XCkGIoKQhBIO
+variables_dir: /home/src/mage_data/etl
+widgets: []

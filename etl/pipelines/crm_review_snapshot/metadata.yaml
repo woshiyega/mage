@@ -1,0 +1,207 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - to_crm_review_snapshot
+  - load_parent_asin_review_snapshot
+  - load_pid_review_snapshot
+  - load_spu_review_snapshot
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_latest_review_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: load_latest_review_snapshot
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - to_crm_reivew_snapshot_spu
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_spu_review_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_latest_review_snapshot
+  uuid: load_spu_review_snapshot
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_crm_reivew_snapshot_spu
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_spu_review_snapshot
+  uuid: to_crm_reivew_snapshot_spu
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - to_crm_review_snapshot_pid
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_pid_review_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_latest_review_snapshot
+  uuid: load_pid_review_snapshot
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_crm_review_snapshot_pid
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_pid_review_snapshot
+  uuid: to_crm_review_snapshot_pid
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - to_crm_review_snapshot_asin
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: load_parent_asin_review_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - load_latest_review_snapshot
+  uuid: load_parent_asin_review_snapshot
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_crm_review_snapshot_asin
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_parent_asin_review_snapshot
+  uuid: to_crm_review_snapshot_asin
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: dws_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_crm_review_snapshot
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - load_latest_review_snapshot
+  uuid: to_crm_review_snapshot
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config:
+  block_run_limit: 1
+  on_pipeline_run_limit_reached: wait
+  pipeline_run_limit: 1
+conditionals: []
+created_at: '2024-12-17 09:42:48.207201+00:00'
+data_integration: null
+description: 定时计算SPU,商品ID,父ASIN维度链接加权评星
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_review_snapshot
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_review_snapshot
+variables_dir: /home/src/mage_data/etl
+widgets: []

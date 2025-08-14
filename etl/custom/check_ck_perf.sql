@@ -1,0 +1,2 @@
+select file_name, toString(last_modified) as last_modified from {{ df_1 }} where concat(file_name,substr(toString(last_modified),1,19))
+not in (select concat(file_name,substr(toString(last_modified),1,19)) from rs_ods.metadata_refund_invoice_upload)

@@ -1,0 +1,442 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_path: data_loaders/msku_performance.sql
+    file_source:
+      path: data_loaders/msku_performance.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - to_ck_crm_msku_performance
+  - to_ck_snapshot_crm_msku_performance
+  - asin_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: msku_performance
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - crm_stats_sales
+  - crm_stats_sales_hy
+  - crm_stats_refund
+  - crm_stats_refund_hy
+  - crm_stats_reviews
+  - crm_stats_reviews_hy
+  - crm_stats_parent_asin_rating
+  - crm_stats_refund_fina
+  - crm_stats_refund_fina_hy
+  uuid: msku_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - to_ck_crm_asin_performance
+  - to_ck_snapshot_crm_asin_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: asin_performance
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - msku_performance
+  - crm_stats_parent_asin_rating
+  uuid: asin_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_snapshot_crm_asin_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - asin_performance
+  uuid: to_ck_snapshot_crm_asin_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks:
+  - spu_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_asin_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - asin_performance
+  uuid: to_ck_crm_asin_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  - asin_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_parent_asin_rating
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_parent_asin_rating
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_reviews
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_reviews
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_reviews_hy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_reviews_hy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_sales
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_sales
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_sales_hy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_sales_hy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_refund
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_refund
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_refund_fina
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_refund_fina
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    export_write_policy: replace
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_refund_hy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_refund_hy
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    data_provider_table: snapshot_crm_asin_performance
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_crm_msku_performance.sql
+    file_source:
+      path: data_exporters/to_ck_crm_msku_performance.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_msku_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - msku_performance
+  uuid: to_ck_crm_msku_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: data_exporters/to_ck_snapshot_crm_msku_performance.sql
+    file_source:
+      path: data_exporters/to_ck_snapshot_crm_msku_performance.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_snapshot_crm_msku_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - msku_performance
+  uuid: to_ck_snapshot_crm_msku_performance
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: transformers/spu_performance.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - to_ck_crm_spu_performance
+  - to_ck_snapshot_crm_spu_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: spu_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - to_ck_crm_asin_performance
+  uuid: spu_performance
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_crm_spu_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - spu_performance
+  uuid: to_ck_crm_spu_performance
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_source:
+      path: data_exporters/to_ck_snapshot_crm_spu_performance.sql
+    limit: 1000
+    use_raw_sql: true
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: to_ck_snapshot_crm_spu_performance
+  retry_config: null
+  status: updated
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - spu_performance
+  uuid: to_ck_snapshot_crm_spu_performance
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    data_provider: clickhouse
+    data_provider_profile: ods_dev
+    dbt: {}
+    disable_query_preprocessing: false
+    export_write_policy: replace
+    file_source:
+      path: data_loaders/crm_stats_refund_fina_hy.sql
+    limit: 1000
+    use_raw_sql: false
+  downstream_blocks:
+  - msku_performance
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: sql
+  name: crm_stats_refund_fina_hy
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: crm_stats_refund_fina_hy
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-01-20 05:46:36.924098+00:00'
+data_integration: null
+description: 统计 ASIN, SPU  相关销量，售价，评论，评星。分别保存最新数据及历史快照
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: crm_spu_imp_priority
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags:
+- crm
+type: python
+uuid: crm_spu_imp_priority
+variables_dir: /home/src/mage_data/etl
+widgets: []
